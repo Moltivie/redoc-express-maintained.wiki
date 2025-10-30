@@ -28,7 +28,7 @@ npm install redoc-express-maintained
 
 ## Quick Start
 
-### Basic Usage
+### Basic Usage (CommonJS)
 
 ```javascript
 const express = require("express");
@@ -49,6 +49,33 @@ app.listen(3000, () => {
   console.log("Documentation available at http://localhost:3000/docs");
 });
 ```
+
+### Basic Usage (ESM/TypeScript)
+
+```typescript
+import { Express } from "express";
+import {
+  redocExpressMiddleware,
+  type RedocExpressOptions,
+} from "redoc-express-maintained";
+
+const app: Express = express();
+
+// Serve your API documentation
+app.get(
+  "/docs",
+  redocExpressMiddleware({
+    title: "My API Documentation",
+    specUrl: "/api-spec.json", // Your OpenAPI spec URL
+  })
+);
+
+app.listen(3000, () => {
+  console.log("Documentation available at http://localhost:3000/docs");
+});
+```
+
+> **Note:** For TypeScript/ESM projects, use the **named export** `redocExpressMiddleware` for better type safety and compatibility.
 
 ### With Plugins
 
@@ -77,6 +104,16 @@ app.listen(3000);
 ---
 
 ## Documentation Sections
+
+### [TypeScript & ESM Usage](TypeScript-ESM-Usage)
+
+**NEW in beta.1** - Essential guide for TypeScript and ESM users:
+
+- Named export syntax (`redocExpressMiddleware`)
+- Type imports and definitions
+- Migration from beta.0
+- Troubleshooting common issues
+- **Perfect for**: TypeScript developers and ESM projects
 
 ### [Plugin System](Plugin-System)
 
