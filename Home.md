@@ -1,5 +1,8 @@
 # redoc-express-maintained Documentation
 
+> **NOTE:** Plugin system is available in v2.0.0-beta and later.
+> Install with: `npm install redoc-express-maintained@beta`
+
 Welcome to the official documentation for **redoc-express-maintained** - a powerful Express.js middleware for serving beautiful ReDoc API documentation with an extensible plugin system.
 
 ## What is redoc-express-maintained?
