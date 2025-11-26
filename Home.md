@@ -197,7 +197,6 @@ app.get(
     specUrl: "/openapi.json",
     nonce: "secure-nonce-123",
     redocOptions: {
-      hideDownloadButton: false,
       theme: {
         colors: {
           primary: { main: "#3f51b5" },

@@ -13,19 +13,22 @@ The original default export had CommonJS/ESM interoperability issues that caused
 ### ✅ Recommended for TypeScript/ESM
 
 ```typescript
-import { redocExpressMiddleware, type RedocExpressOptions } from 'redoc-express-maintained';
+import {
+  redocExpressMiddleware,
+  type RedocExpressOptions,
+} from "redoc-express-maintained";
 ```
 
 ### ✅ CommonJS (Still Supported)
 
 ```javascript
-const redoc = require('redoc-express-maintained');
+const redoc = require("redoc-express-maintained");
 ```
 
 ### ⚠️ Default Import (May cause issues in TypeScript/ESM)
 
 ```typescript
-import redoc from 'redoc-express-maintained'; // Can cause type errors
+import redoc from "redoc-express-maintained"; // Can cause type errors
 ```
 
 ## Complete Examples
@@ -33,60 +36,63 @@ import redoc from 'redoc-express-maintained'; // Can cause type errors
 ### TypeScript Example
 
 ```typescript
-import express, { Express } from 'express';
-import { redocExpressMiddleware, type RedocExpressOptions } from 'redoc-express-maintained';
+import express, { Express } from "express";
+import {
+  redocExpressMiddleware,
+  type RedocExpressOptions,
+} from "redoc-express-maintained";
 
 const app: Express = express();
 
 const redocOptions: RedocExpressOptions = {
-  title: 'API Documentation',
-  specUrl: '/docs/swagger.json',
+  title: "API Documentation",
+  specUrl: "/docs/swagger.json",
   redocOptions: {
     theme: {
       colors: {
         primary: {
-          main: '#6EC5AB'
-        }
-      }
-    }
-  }
+          main: "#6EC5AB",
+        },
+      },
+    },
+  },
 };
 
-app.get('/docs', redocExpressMiddleware(redocOptions));
+app.get("/docs", redocExpressMiddleware(redocOptions));
 
 app.listen(3000, () => {
-  console.log('Documentation available at http://localhost:3000/docs');
+  console.log("Documentation available at http://localhost:3000/docs");
 });
 ```
 
 ### TypeScript with Plugins
 
 ```typescript
-import express, { Express } from 'express';
-import { 
-  redocExpressMiddleware, 
+import express, { Express } from "express";
+import {
+  redocExpressMiddleware,
   type RedocExpressOptions,
   authPlugin,
   cachePlugin,
   metricsPlugin,
-  type Plugin
-} from 'redoc-express-maintained';
+  type Plugin,
+} from "redoc-express-maintained";
 
 const app: Express = express();
 
 const plugins: Plugin[] = [
   cachePlugin({ ttl: 3600 }),
-  authPlugin({ type: 'basic', username: 'admin', password: 'secret' }),
-  metricsPlugin({ logToConsole: true })
+  authPlugin({ type: "basic", username: "admin", password: "secret" }),
+  metricsPlugin({ logToConsole: true }),
 ];
 
 const redocOptions: RedocExpressOptions = {
-  title: 'API Documentation',
-  specUrl: '/docs/swagger.json',
-  plugins
+  title: "API Documentation",
+  specUrl: "/docs/swagger.json",
+  plugins,
 };
 
-app.get('/docs', redocExpressMiddleware(redocOptions));
+app.get("/docs", redocExpressMiddleware(redocOptions));
 
 app.listen(3000);
 ```
@@ -94,22 +100,22 @@ app.listen(3000);
 ### Creating Custom Plugins (TypeScript)
 
 ```typescript
-import { createPlugin } from 'redoc-express-maintained';
-import type { Plugin, PluginHooks } from 'redoc-express-maintained';
-import type { Request, Response, NextFunction } from 'express';
+import { createPlugin } from "redoc-express-maintained";
+import type { Plugin, PluginHooks } from "redoc-express-maintained";
+import type { Request, Response, NextFunction } from "express";
 
 const myCustomPlugin: Plugin = createPlugin({
-  name: 'my-custom-plugin',
-  version: '1.0.0',
+  name: "my-custom-plugin",
+  version: "1.0.0",
   hooks: {
     onRequest: (req: Request, res: Response, next: NextFunction) => {
       console.log(`Documentation accessed by ${req.ip}`);
       next();
     },
     afterRender: (html: string): string => {
-      return html.replace('</body>', '<footer>Custom Footer</footer></body>');
-    }
-  }
+      return html.replace("</body>", "<footer>Custom Footer</footer></body>");
+    },
+  },
 });
 
 export default myCustomPlugin;
@@ -124,42 +130,48 @@ import type {
   // Core types
   RedocExpressOptions,
   Plugin,
-  
+
   // Plugin-specific types
   AuthPluginOptions,
   CachePluginOptions,
   MetricsPluginOptions,
-  Metric
-} from 'redoc-express-maintained';
+  Metric,
+} from "redoc-express-maintained";
 ```
 
-## Migration from v1.x
+## Migration from Beta to Stable
 
-If you were using v1.x with type assertions:
+If you were using beta versions with type assertions:
 
-**Before (v1.x):**
+**Before:**
+
 ```typescript
-import redoc from 'redoc-express-maintained';
+import redoc from "redoc-express-maintained";
 
-app.get('/docs', 
-  (redoc as unknown as (opts: {
-    title: string;
-    specUrl: string;
-  }) => RequestHandler)({
-    title: 'API Docs',
-    specUrl: '/docs/swagger.json'
+app.get(
+  "/docs",
+  (
+    redoc as unknown as (opts: {
+      title: string;
+      specUrl: string;
+    }) => RequestHandler
+  )({
+    title: "API Docs",
+    specUrl: "/docs/swagger.json",
   })
 );
 ```
 
-**After (v2.0.0):**
-```typescript
-import { redocExpressMiddleware } from 'redoc-express-maintained';
+**After:**
 
-app.get('/docs', 
+```typescript
+import { redocExpressMiddleware } from "redoc-express-maintained";
+
+app.get(
+  "/docs",
   redocExpressMiddleware({
-    title: 'API Docs',
-    specUrl: '/docs/swagger.json'
+    title: "API Docs",
+    specUrl: "/docs/swagger.json",
   })
 );
 ```
@@ -169,24 +181,27 @@ app.get('/docs',
 ### Error: "This expression is not callable"
 
 **Solution:** Use the named export instead:
+
 ```typescript
-import { redocExpressMiddleware } from 'redoc-express-maintained';
+import { redocExpressMiddleware } from "redoc-express-maintained";
 ```
 
 ### Error: "Cannot find module"
 
-**Solution:** Ensure you have the latest version:
+**Solution:** Ensure you have installed the package:
+
 ```bash
-npm install redoc-express-maintained@latest
+npm install redoc-express-maintained
 # or
-pnpm install redoc-express-maintained@latest
+pnpm install redoc-express-maintained
 ```
 
 ### Error: Type issues with plugins
 
 **Solution:** Import types explicitly:
+
 ```typescript
-import type { Plugin } from 'redoc-express-maintained';
+import type { Plugin } from "redoc-express-maintained";
 ```
 
 ## ESM Configuration
@@ -194,6 +209,7 @@ import type { Plugin } from 'redoc-express-maintained';
 Ensure your `package.json` or `tsconfig.json` is configured for ESM:
 
 **package.json:**
+
 ```json
 {
   "type": "module"
@@ -201,6 +217,7 @@ Ensure your `package.json` or `tsconfig.json` is configured for ESM:
 ```
 
 **tsconfig.json:**
+
 ```json
 {
   "compilerOptions": {
@@ -217,4 +234,3 @@ Ensure your `package.json` or `tsconfig.json` is configured for ESM:
 - Check our [GitHub Issues](https://github.com/Moltivie/redoc-express-maintained/issues)
 - See [Plugin System](Plugin-System) for plugin documentation
 - View [Use Cases](Use-Cases) for more examples
-
