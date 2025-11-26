@@ -1,8 +1,5 @@
 # Plugin/Hook System
 
-> **NOTE:** Plugin system is available in v2.0.0-beta and later.
-> Install with: `npm install redoc-express-maintained@beta`
-
 The plugin system is the core extensibility mechanism in `redoc-express-maintained`. It allows you to modify behavior, add features, and integrate with other systems **without modifying the core package**.
 
 ---

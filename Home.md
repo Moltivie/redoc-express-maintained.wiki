@@ -1,8 +1,5 @@
 # redoc-express-maintained Documentation
 
-> **NOTE:** Plugin system is available in v2.0.0-beta and later.
-> Install with: `npm install redoc-express-maintained@beta`
-
 Welcome to the official documentation for **redoc-express-maintained** - a powerful Express.js middleware for serving beautiful ReDoc API documentation with an extensible plugin system.
 
 ## What is redoc-express-maintained?
@@ -107,11 +104,11 @@ app.listen(3000);
 
 ### [TypeScript & ESM Usage](TypeScript-ESM-Usage)
 
-**NEW in beta.1** - Essential guide for TypeScript and ESM users:
+Essential guide for TypeScript and ESM users:
 
 - Named export syntax (`redocExpressMiddleware`)
 - Type imports and definitions
-- Migration from beta.0
+- Migration from v1.x
 - Troubleshooting common issues
 - **Perfect for**: TypeScript developers and ESM projects
 

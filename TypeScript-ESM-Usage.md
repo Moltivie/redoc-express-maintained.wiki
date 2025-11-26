@@ -2,7 +2,7 @@
 
 ## Overview
 
-Starting with **v2.0.0-beta.1**, `redoc-express-maintained` provides better ESM and TypeScript support through a named export.
+Starting with **v2.0.0**, `redoc-express-maintained` provides better ESM and TypeScript support through a named export.
 
 ## Why the Change?
 
@@ -133,11 +133,11 @@ import type {
 } from 'redoc-express-maintained';
 ```
 
-## Migration from Beta.0 to Beta.1
+## Migration from v1.x
 
-If you were using beta.0 with type assertions:
+If you were using v1.x with type assertions:
 
-**Before (beta.0):**
+**Before (v1.x):**
 ```typescript
 import redoc from 'redoc-express-maintained';
 
@@ -152,7 +152,7 @@ app.get('/docs',
 );
 ```
 
-**After (beta.1):**
+**After (v2.0.0):**
 ```typescript
 import { redocExpressMiddleware } from 'redoc-express-maintained';
 
@@ -175,11 +175,11 @@ import { redocExpressMiddleware } from 'redoc-express-maintained';
 
 ### Error: "Cannot find module"
 
-**Solution:** Ensure you have the latest beta version:
+**Solution:** Ensure you have the latest version:
 ```bash
-npm install redoc-express-maintained@beta
+npm install redoc-express-maintained@latest
 # or
-pnpm install redoc-express-maintained@beta
+pnpm install redoc-express-maintained@latest
 ```
 
 ### Error: Type issues with plugins

@@ -1,8 +1,5 @@
 # Creating Custom Plugins
 
-> **NOTE:** Plugin system is available in v2.0.0-beta and later.
-> Install with: `npm install redoc-express-maintained@beta`
-
 This guide will teach you how to create your own plugins for `redoc-express-maintained`. Whether you need custom analytics, branding, security features, or integrations, you'll learn how to build production-ready plugins.
 
 ---

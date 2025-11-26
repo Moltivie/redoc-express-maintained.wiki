@@ -1,8 +1,5 @@
 # Built-in Plugins
 
-> **NOTE:** Plugin system is available in v2.0.0-beta and later.
-> Install with: `npm install redoc-express-maintained@beta`
-
 `redoc-express-maintained` comes with **3 production-ready plugins** that cover the most common use cases. These plugins are tested, optimized, and ready to use in production.
 
 ---
