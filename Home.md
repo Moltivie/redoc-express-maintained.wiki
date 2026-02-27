@@ -9,9 +9,10 @@ Welcome to the official documentation for **redoc-express-maintained** - a power
 ### Key Features
 
 - **Easy Integration** - Drop-in Express.js middleware
-- **Plugin System** - Extend functionality without modifying core code
+- **Plugin System** - Extend functionality without modifying core code (plugins are configured only via the `plugins` option per route)
 - **Built-in Plugins** - Cache, authentication, and metrics out of the box
 - **TypeScript Support** - Full type definitions included
+- **Security** - `title`, `specUrl`, `nonce`, and ReDoc options are escaped before injection to prevent XSS
 - **Zero Config** - Works with sensible defaults
 - **Highly Customizable** - Configure every aspect of ReDoc
 
@@ -223,6 +224,23 @@ The major addition in v2.0 is the **extensible plugin system**:
 - **Error Isolation**: Plugin errors don't break documentation
 
 Read more in the [Plugin System](Plugin-System) guide.
+
+---
+
+## What's New in v2.1
+
+### Security (XSS protection)
+
+Values from middleware options (`title`, `specUrl`, `nonce`, `redocOptions`) are escaped before being injected into the HTML template, so user-controlled input cannot break out of attributes or script context. This prevents XSS when docs are built from untrusted titles, URLs, or options.
+
+### Plugins
+
+- **Render hooks receive options**: `beforeRender` and `afterRender` now receive the current Redoc options as a second argument (when available). Plugins like the cache use this to derive cache keys so different configurations get separate cache entries.
+- **Plugins only via options**: The global plugin registry was removed. Plugins are configured only by passing a `plugins` array when creating the middleware; each route can have its own set of plugins.
+
+### Error handling
+
+- **createOnErrorMiddleware**: Exported so you can attach a single error middleware after your ReDoc route. Plugin `onError` hooks run when the route calls `next(error)`. Use the same `plugins` array you pass to the middleware. See the main README for the snippet.
 
 ---
 

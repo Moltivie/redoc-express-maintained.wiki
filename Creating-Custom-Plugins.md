@@ -55,7 +55,7 @@ const myPlugin = createPlugin({
   // Required: At least one hook
   hooks: {
     beforeRender: (html, options) => { /* ... */ },
-    afterRender: (html) => { /* ... */ },
+    afterRender: (html, redocOptions?) => { /* ... */ },
     onRequest: (req, res, next) => { /* ... */ },
     onError: (error, req, res, next) => { /* ... */ }
   }
@@ -790,12 +790,12 @@ function footerPlugin(config) {
 **Problem:** Plugin hooks don't run.
 
 **Solution:**
-1. Check plugin is in the `plugins` array
+1. Check plugin is in the `plugins` array passed to the middleware options
 2. Verify hook name is correct (`beforeRender`, not `before_render`)
 3. Check console for errors
 
 ```javascript
-// Verify plugin is registered
+// Verify plugin is in the plugins array
 plugins: [
   myPlugin  // Correct
 ]

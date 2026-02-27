@@ -36,7 +36,7 @@ const myPlugin = {
     beforeRender: (html, options) => {
       /* ... */
     },
-    afterRender: (html) => {
+    afterRender: (html, options) => {
       /* ... */
     },
     onRequest: (req, res, next) => {
@@ -158,8 +158,10 @@ const configPlugin = {
 **Signature:**
 
 ```typescript
-afterRender: (html: string) => string | Promise<string>;
+afterRender: (html: string, options?: RedocOptions) => string | Promise<string>;
 ```
+
+The second argument `options` (when provided) contains the Redoc options used for this render (e.g. `title`, `specUrl`, `nonce`, `redocOptions`). Plugins such as the cache plugin use it to derive cache keys so different configurations get separate cache entries.
 
 **Example:**
 
@@ -168,7 +170,7 @@ const analyticsPlugin = {
   name: "google-analytics",
   config: { trackingId: "UA-12345" },
   hooks: {
-    afterRender: (html) => {
+    afterRender: (html, options) => {
       const script = `
         <script async src="https://www.googletagmanager.com/gtag/js?id=${this.config.trackingId}"></script>
         <script>
@@ -640,10 +642,10 @@ Now that you understand the plugin system:
 
 ## Quick Reference
 
-| Hook           | When                   | Use For             | Must Return | Must Call next() |
-| -------------- | ---------------------- | ------------------- | ----------- | ---------------- |
-| `beforeRender` | Before HTML generation | Config modification | `string`    | No               |
-| `afterRender`  | After HTML generation  | HTML injection      | `string`    | No               |
+| Hook           | When                   | Use For             | Signature (2nd arg)   | Must Return | Must Call next() |
+| -------------- | ---------------------- | ------------------- | -------------------- | ----------- | ---------------- |
+| `beforeRender` | Before HTML generation | Config modification | `options?: RedocOptions` | `string`    | No               |
+| `afterRender`  | After HTML generation  | HTML injection      | `options?: RedocOptions` | `string`    | No               |
 | `onRequest`    | On each request        | Auth, logging       | `void`      | Yes              |
 | `onError`      | On error               | Error handling      | `void`      | Yes              |
 

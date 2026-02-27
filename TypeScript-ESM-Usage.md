@@ -112,7 +112,7 @@ const myCustomPlugin: Plugin = createPlugin({
       console.log(`Documentation accessed by ${req.ip}`);
       next();
     },
-    afterRender: (html: string): string => {
+    afterRender: (html: string, _options?: { title?: string; specUrl?: string }): string => {
       return html.replace("</body>", "<footer>Custom Footer</footer></body>");
     },
   },

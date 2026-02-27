@@ -82,6 +82,10 @@ cachePlugin({
 });
 ```
 
+### How cache keys work
+
+The cache plugin derives a cache key from the Redoc options for each request (`title`, `specUrl`, `nonce`, `redocOptions`). Different documentation configurations (e.g. different `specUrl` or `title`) get separate cache entries, so you can serve multiple docs with one cache plugin and avoid serving the wrong HTML. When render hooks are called without options (legacy case), a single shared key is used.
+
 ### Examples
 
 #### 1. Short TTL for Development
