@@ -259,7 +259,7 @@ Values from middleware options (`title`, `specUrl`, `nonce`, `redocOptions`) are
 
 ## Contributing
 
-We welcome contributions! Please see our [Contributing Guide](https://github.com/Malvine/redoc-express-maintained/blob/main/CONTRIBUTING.md) for details.
+We welcome contributions! Open an [issue](https://github.com/Moltivie/redoc-express-maintained/issues) or a pull request against the `dev` branch.
 
 ---
 
